@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [develop, main]
+  # A merge queue tests each batch as a merge_group event.
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+jobs:
+  ci-required:
+    name: CI Required
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files
+        run: test -f LICENSE && test -f README.md && test -f INSTALL.md && test -f CHANGELOG.md && test -f SECURITY.md
+      - name: Skill structure
+        run: bash scripts/check-skill.sh
+      - name: Hygiene check (no machine-local paths)
+        run: bash scripts/check-hygiene.sh
+      - name: Hygiene check counter-examples
+        run: bash scripts/check-hygiene.test.sh

@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+
+# Local agent-tooling output
+.agents/
+.codex/
+.tmp/
+
+# Release-review artifacts
+.zenodotus/
